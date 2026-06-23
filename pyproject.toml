@@ -1,0 +1,46 @@
+[project]
+name = "leanvolution"
+version = "0.1.0"
+description = "Knowledge graph of mathlib4 theorems/propositions and their dependencies, built on LeanDojo-v2 + Neo4j."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "neo4j>=5.20",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "typer>=0.12",
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "sentence-transformers>=3.0",
+    "numpy>=1.26",
+    "orjson>=3.10",
+    # Lean extraction. LeanDojo-v2 is the maintained successor to the
+    # deprecated original `lean-dojo` package. Pin to a known-good release.
+    "lean-dojo>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.27",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+leanvolution = "leanvolution.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/leanvolution"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Env
+.env
+
+# Traced artifacts / data (large, regenerated)
+/data/
+/lean/.lake/
+/lean/lake-packages/
+/lean/build/
+
+# Neo4j local store (if bind-mounted)
+/.neo4j/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

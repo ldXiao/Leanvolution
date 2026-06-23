@@ -1,0 +1,13 @@
+name = "leanvolution"
+defaultTargets = ["Leanvolution"]
+
+# Mathlib is an explicit dependency. Keep this revision aligned with
+# lean-toolchain and the Lean version LeanDojo-v2 supports. `lake update`
+# refreshes the manifest; `lake exe cache get` fetches prebuilt .olean files.
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+version = "git#v4.22.0"
+
+[[lean_lib]]
+name = "Leanvolution"
